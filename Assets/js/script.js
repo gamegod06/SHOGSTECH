@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Give the gallery client-ready preview links, even when JavaScript runs from a subfolder.
   const projectPreviews = {
-    asostech: 'projects/asostech.html',
+    asostech: 'https://asostechy.vercel.app/',
     'form-field': 'projects/form-field.html',
     northline: 'projects/northline.html'
   };
@@ -34,11 +34,15 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.concept[id]').forEach(concept => {
     const target = projectPreviews[concept.id];
     const info = concept.querySelector('.concept-info');
-    if (!target || !info) return;
+    if (!target || !info || info.querySelector('.project-view-link')) return;
     const link = document.createElement('a');
     link.className = 'project-view-link';
     link.href = target;
-    link.textContent = 'Open the client preview ↗';
+    link.textContent = concept.id === 'asostech' ? 'Visit ASOSTECH website ↗' : 'Open the client preview ↗';
+    if (target.startsWith('https://')) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
     info.append(link);
   });
 
